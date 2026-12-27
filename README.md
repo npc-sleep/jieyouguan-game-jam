@@ -1,9 +1,11 @@
 # 解忧馆
 
 **Game Jam 队伍：睡觉好舒服**  
-**版本：前六幕 · 三人跟随版**
+**版本：Game Jam 正式无配音版 · 前六幕**
 
 《解忧馆》是一款以住宅为舞台的 3D 多视角叙事游戏。玩家给自己的人偶起名，依次跟随小何、黄文章和唐兰英，在相同的剧情时间线上观察不同房间里同时发生的事。三条路线结束后，玩家写下自己对故事的理解。
+
+正式比赛版通过人物行动、空间交汇和跟随路线呈现剧情。界面提供开场引导、角色姓名、操作提示和结尾问题。场内对白无配音、无台词字幕。
 
 ## 构建与运行
 
@@ -27,7 +29,5 @@ node build.cjs
 
 - `game/house.js` 和 `game/actor.js` 构建住宅和人偶。Three.js 0.170.0 提供 WebGL 渲染、几何和相机控制。
 - `game/play.js`、`game/nav.js` 与 `route-planning/routes.json` 负责路线导航和跟随流程。44 个细拍、22 段路线和九名角色共用同一时钟。
-- `game/sound.js` 使用 Web Audio API 同步播放时钟和角色对白。esbuild 0.28.2 将运行代码和数据打包为单个 HTML。
-- 此版包含游戏使用的程序化模型和运行数据。默认构建保留 45 条对白的编号、时长和排程，**以静音模式运行**。Fish Audio 合成对白的对外分发权限待核实。
-- 已依法取得项目定稿录音的开发者，可将包含匹配 45 条记录及 Base64 WAV 的项目 `voices.json` 放入 `game/voices.local.json`，再运行 `node build.cjs --voices`。输出会嵌入录音，请按其授权范围使用。默认构建始终使用仓库内的排程数据。
-- Three.js 采用 MIT 许可证，见 [Three-LICENSE.txt](game/Three-LICENSE.txt)。游戏项目内容随参赛源码公开供查阅，项目方尚未附加通用再分发许可。Fish Audio 授权资料见 [官方定价与音色权利说明](https://fish.audio/plan/)。
+- `game/sound.js` 使用 Web Audio API 提供播放时钟。`game/voices.json` 保存片段编号、时长和排程，作为共享时间轴的元数据。esbuild 0.28.2 将运行代码和数据打包为单个 HTML。
+- Three.js 采用 MIT 许可证，见 [Three-LICENSE.txt](game/Three-LICENSE.txt)。游戏项目内容随参赛源码公开供查阅，项目方尚未附加通用再分发许可。

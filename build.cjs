@@ -35,7 +35,7 @@ async function build() {
   const output = path.join(__dirname, 'dist')
   const template = fs.readFileSync(path.join(game, 'template.html'), 'utf8')
   if (!template.includes('<header>')) throw new Error('Missing template header marker')
-  const notice = voiced ? '' : '<div style="position:fixed;left:12px;top:10px;z-index:2147483647;color:white;background:#183129;padding:5px 9px;border-radius:4px;font:12px system-ui;pointer-events:none">静音版 · 配音未随包分发</div>'
+  const notice = voiced ? '' : '<div style="position:fixed;left:12px;top:10px;z-index:2147483647;color:white;background:#183129;padding:5px 9px;border-radius:4px;font:12px system-ui;pointer-events:none">Game Jam 正式无配音版</div>'
   const license = fs.readFileSync(path.join(game, 'Three-LICENSE.txt'), 'utf8')
   const html = template.split('<header>')[0].replace('庭间 · 双层住宅', '解忧馆')
     + '<header>解忧馆<small>庭间纪事　/　前六幕</small></header><nav></nav><aside></aside><footer></footer>'

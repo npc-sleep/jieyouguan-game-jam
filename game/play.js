@@ -110,7 +110,7 @@ const $=s=>document.querySelector(s)
 document.body.insertAdjacentHTML('beforeend',screenHTML)
 let page='intro',line=0,chosen,t=0,previous,run=false,speed=1,ready=false,trail=[],follow,heading=0
 const cover=$('#cover'),footer=$('footer')
-footer.innerHTML='<button class="on">暂停</button><button>1×</button><input id="scrub" type="range" min="0" step="0.01" aria-label="剧情与音频进度"><time></time><b></b>'
+footer.innerHTML='<button class="on">暂停</button><button>1×</button><input id="scrub" type="range" min="0" step="0.01" aria-label="剧情进度"><time></time><b></b>'
 const [pause,rate]=footer.querySelectorAll('button')
 pause.onclick=()=>{audio.unlock();run=!run}
 rate.onclick=()=>{speed=speed===8?1:speed*2}
@@ -164,7 +164,7 @@ onkeydown=e=>{
  e.preventDefault();audio.unlock()
  if(++line===4)menu();else intro()
 }
-audio.ready.then(()=>{ready=true;if(page==='menu')menu()}).catch(e=>{cover.textContent='无法读取定稿音频';console.error(e)})
+audio.ready.then(()=>{ready=true;if(page==='menu')menu()}).catch(e=>{cover.textContent='无法加载体验数据';console.error(e)})
 // Render portraits from the ten independent rigs without touching the house camera.
 const portraits=[]
 function portraitGallery(){
@@ -181,7 +181,7 @@ function portraitGallery(){
 function menu(){
  stage('menu')
  if(!portraits.length)portraitGallery()
- cover.innerHTML='<div class="book"><section><small>解 忧 馆　 /　你的角色</small><img src="'+portraits[9]+'"><input id="name" autocomplete="off" maxlength="12" placeholder="在这里输入你的名字" aria-label="玩家名字"></section><article><div class="row">选择跟随的人物 <em>'+done.size+' / 3</em></div><div id="cards"></div><div class="note">'+(ready?'可选择小何、黄文章和唐兰英，顺序由你决定。':'正在准备对白…')+'</div></article></div>'
+ cover.innerHTML='<div class="book"><section><small>解 忧 馆　 /　你的角色</small><img src="'+portraits[9]+'"><input id="name" autocomplete="off" maxlength="12" placeholder="在这里输入你的名字" aria-label="玩家名字"></section><article><div class="row">选择跟随的人物 <em>'+done.size+' / 3</em></div><div id="cards"></div><div class="note">'+(ready?'可选择小何、黄文章和唐兰英，顺序由你决定。':'正在准备体验…')+'</div></article></div>'
  if(done.size===3){
  const go=$('.note');go.textContent='';const b=go.appendChild(document.createElement('button'));b.textContent='返回问题 →';b.onclick=question
  }
